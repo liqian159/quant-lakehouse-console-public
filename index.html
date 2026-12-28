@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-page-node-id="o62s5rHHHhb92ljEVqWhMB">
-<head data-page-node-id="CqYEIlH9jLUEvIW27VFl89">
-<meta charset="utf-8" data-page-node-id="e9D58FKcnGJwaJJ6TalRDZ">
-<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="brqeqdJSTGifUbmvMesZIC">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <title>湖仓验收台 · DuckLake Console</title>
 <style>
@@ -59,63 +59,63 @@ pre{white-space:pre-wrap;word-break:break-all;background:#0d1117;padding:9px;bor
 code{font-family:ui-monospace,Menlo,monospace;background:#0d1117;padding:1px 4px;border-radius:3px}
 </style>
 </head>
-<body data-page-node-id="CXpelQaE5FPUyBjUdnUWy0">
-<header data-page-node-id="XtoqLHPpuEqsj92iYqDlMU">
-  <h1 data-page-node-id="LUZ6lKewx38ePkVNo9SHr0">湖仓验收台</h1>
-  <span class="tag" id="cat-tag" data-page-node-id="49ISVIHggbnwDVVauO3aLZ">catalog</span>
-  <span class="tag" id="time-tag" data-page-node-id="0Ftk6yq97hsbLNZNZgrDuA">--</span>
-  <span class="spacer" data-page-node-id="UeLqFCWLNXWtBR3BMQ78Zx"></span>
-  <button onclick="loadAll()" data-page-node-id="0viCq8Xcu1gAbuIAluSGI4">刷新</button>
+<body>
+<header>
+  <h1>湖仓验收台</h1>
+  <span class="tag" id="cat-tag">catalog</span>
+  <span class="tag" id="time-tag">--</span>
+  <span class="spacer"></span>
+  <button onclick="loadAll()">刷新</button>
 </header>
-<main data-page-node-id="TQOV8I2I1gn4UCMC5HwIbe">
-  <div class="grid" id="cards" data-page-node-id="cqkHzAVxJwWiyWf0t6hopi"></div>
+<main>
+  <div class="grid" id="cards"></div>
 
-  <section data-page-node-id="PST0v2fNLnapCIb9UgRQLG">
-    <div class="sh" data-page-node-id="OHASeuj4LiIaG1ClJXv9Ij">按来源分类 <span class="hint" data-page-node-id="6llj8A7g4YQyFlxnq8MbpJ">catalog 活跃表与活跃 parquet 体积</span></div>
-    <div class="sb" id="cats" data-page-node-id="1A1NAxjWAPFxB1awOozado"></div>
+  <section>
+    <div class="sh">按来源分类 <span class="hint">catalog 活跃表与活跃 parquet 体积</span></div>
+    <div class="sb" id="cats"></div>
   </section>
 
-  <section data-page-node-id="kQwxQGWMAovlvV6Vw1bAUe">
-    <div class="sh" data-page-node-id="Dz22lxRspCGLVdkWPk8Zxm">文档映射验收 <span class="hint" data-page-node-id="K4r9FMoeDCArb6DJyeLY1f">Tushare 网页文档 ↔ 湖库表</span></div>
-    <div class="sb" id="doc-check" data-page-node-id="AtKeImzOgOvI6ar0IOFVqt"></div>
+  <section>
+    <div class="sh">文档映射验收 <span class="hint">Tushare 网页文档 ↔ 湖库表</span></div>
+    <div class="sb" id="doc-check"></div>
   </section>
 
-  <section data-page-node-id="PIL9ZriDRXXvI4RLEYvPEP">
-    <div class="sh" data-page-node-id="N3bw0dkQEH6ISUopMrcc9z">表浏览器 <span class="hint" id="tbl-count" data-page-node-id="Us7NzPC5nYSoliSJ8Cx3Ak"></span></div>
-    <div class="sb" data-page-node-id="iYyh0fh8oKb2gyZh2xPmcC">
-      <div class="ctrl" data-page-node-id="NhbpP27pkpsK9PRC2yBjqT">
-        <input id="q" placeholder="搜索表名 / 文档标题 / api_name" oninput="renderTables()" data-page-node-id="huty9ldnNxPwW9cyHIaZ4q">
-        <select id="f-schema" onchange="renderTables()" data-page-node-id="dZDJ8QfTn1dZwlB6t3VMG7"><option value="" data-page-node-id="Pghb7cjXtpABPQHnzeHkLD">全部 schema</option></select>
-        <select id="f-cat" onchange="renderTables()" data-page-node-id="qK2aaGpnip8X73wbNSiAPB"><option value="" data-page-node-id="uChgZlJXXFi97O5h98ZCes">全部分类</option></select>
-        <select id="f-doc" onchange="renderTables()" data-page-node-id="DLpV5rB3LGHCuEclqSqAIq">
-          <option value="" data-page-node-id="P1E8czROoxQexGideIOb5w">全部文档状态</option><option value="tushare_doc" data-page-node-id="KaciEFgOxvVghgJyXMDMQB">已映射网页文档</option><option value="unmapped" data-page-node-id="RzxBmB18fOW2Fjvx5gCALI">未映射</option><option value="partial" data-page-node-id="K6719wgnHnDl5OTTWTt0Q7">字段未完全映射</option>
+  <section>
+    <div class="sh">表浏览器 <span class="hint" id="tbl-count"></span></div>
+    <div class="sb">
+      <div class="ctrl">
+        <input id="q" placeholder="搜索表名 / 文档标题 / api_name" oninput="renderTables()">
+        <select id="f-schema" onchange="renderTables()"><option value="">全部 schema</option></select>
+        <select id="f-cat" onchange="renderTables()"><option value="">全部分类</option></select>
+        <select id="f-doc" onchange="renderTables()">
+          <option value="">全部文档状态</option><option value="tushare_doc">已映射网页文档</option><option value="unmapped">未映射</option><option value="partial">字段未完全映射</option>
         </select>
-        <span class="muted" id="shown" data-page-node-id="3BP98VKmPGcFSMzWEsdxW8"></span>
+        <span class="muted" id="shown"></span>
       </div>
-      <div class="tbl-wrap" data-page-node-id="EekRAgEBX4Ovgs06MWppat"><table data-page-node-id="VGmXLldZUNHGS7Jd5Rj4Bh">
-        <thead data-page-node-id="wRYhwCAeovj1uvwPwl4q5v"><tr data-page-node-id="qSdyb7OzIdohJAoAUqASMC"><th data-page-node-id="gBG2fomUGzEokI2vVwC1wP">表</th><th data-page-node-id="eneWYPwZ1qZNHskvjcHigK">分类</th><th data-page-node-id="ba1DYE1g34KBuoH8fCfRyA">文档标题 / api</th><th data-page-node-id="fwJyag8hx5gk2GSSWujugV">字段文档</th><th data-page-node-id="6ChjsdB10N8sDGxLnc4FwA">列</th><th data-page-node-id="dR2BOztQYEEWBIMgV2gJhb">文件</th><th data-page-node-id="MiMQFaKZoeCaLlLVJwj396">体积 GiB</th><th data-page-node-id="FsdKiDHtj2Qaai0OXLEHlP">表级文档</th></tr></thead>
-        <tbody id="tbody" data-page-node-id="F87J0FZ63IrvQXaPem30He"></tbody>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>表</th><th>分类</th><th>文档标题 / api</th><th>字段文档</th><th>列</th><th>文件</th><th>体积 GiB</th><th>表级文档</th></tr></thead>
+        <tbody id="tbody"></tbody>
       </table></div>
     </div>
   </section>
 
-  <section data-page-node-id="pyBUyq4d8UZDhH8WjykNco">
-    <div class="sh" data-page-node-id="GyztfI2Ci5092zF1U4FEXd">快照 <span class="hint" data-page-node-id="BReAHzSSvJSuwShBH6JZs5">commit 历史</span></div>
-    <div class="sb tbl-wrap" data-page-node-id="fyaZzpbmESdRIpLs6yUlRG"><table data-page-node-id="L0R5Nh7INHzEElOpRYZ58A">
-      <thead data-page-node-id="urExxiCemWuyUW9tSNaPqM"><tr data-page-node-id="KXpoUGInHP9xJ4Va0JV0U9"><th data-page-node-id="NJWrBvoCdTMDN410ypfqAd">snapshot_id</th><th data-page-node-id="M8cjO2nqHKuXzgNeH77Diy">时间</th><th data-page-node-id="TU0VrQ4Lk78q9ksTex4edo">commit_message</th><th data-page-node-id="5E1DbL50STHfEc3z6zR1Hw">author</th></tr></thead>
-      <tbody id="snaps" data-page-node-id="mmFufvodFvSw2UeaWoWgSG"></tbody>
+  <section>
+    <div class="sh">快照 <span class="hint">commit 历史</span></div>
+    <div class="sb tbl-wrap"><table>
+      <thead><tr><th>snapshot_id</th><th>时间</th><th>commit_message</th><th>author</th></tr></thead>
+      <tbody id="snaps"></tbody>
     </table></div>
   </section>
 </main>
 
-<div class="drawer" id="drawer" data-page-node-id="2rqwCOb4ATQDd5khYAiaC2">
-  <div class="dh" data-page-node-id="fASGYxzVAMaWCRyyCfhSIM"><strong id="d-title" class="mono" data-page-node-id="D2BNbaCqFiVMQ5rmTCv1F2"></strong><span class="tag" id="d-doc" data-page-node-id="hswUmXHuVRbzmzXngMOuTA"></span><button class="x" onclick="closeDrawer()" data-page-node-id="PZ6jZ1EZW4p4pwT6o6XvZS">×</button></div>
-  <div class="tabs" data-page-node-id="KvC7DHnN3NzPVdb5gYqB1w">
-    <button class="on" id="tab-cols" onclick="switchTab('cols')" data-page-node-id="xcfIEmH9w5mupF5k05Pfj1">字段与文档</button>
-    <button id="tab-prev" onclick="switchTab('prev')" data-page-node-id="ghjv5f8bfL5ObwmZWh2zaM">数据预览 (20)</button>
-    <button id="tab-doc" onclick="switchTab('doc')" data-page-node-id="HDWIMrl39hRW4RSnLf9Eqc">网页文档</button>
+<div class="drawer" id="drawer">
+  <div class="dh"><strong id="d-title" class="mono"></strong><span class="tag" id="d-doc"></span><button class="x" onclick="closeDrawer()">×</button></div>
+  <div class="tabs">
+    <button class="on" id="tab-cols" onclick="switchTab('cols')">字段与文档</button>
+    <button id="tab-prev" onclick="switchTab('prev')">数据预览 (20)</button>
+    <button id="tab-doc" onclick="switchTab('doc')">网页文档</button>
   </div>
-  <div class="dbody" id="dbody" data-page-node-id="sp7qBbzzsP6YKcRJlKxS8A">加载中...</div>
+  <div class="dbody" id="dbody">加载中...</div>
 </div>
 
 <script>
@@ -236,7 +236,7 @@ function switchTab(tab){
       </tbody></table></div>
       <pre style="margin-top:12px">活跃文件 ${r.files.length} 个 · ${r.files.map(f=>`${f.path} (${f.rows} 行, ${f.gib} GiB)`).join('\n')}</pre>`;
   }else if(tab==='prev'){
-    if(!r.preview.length){body.innerHTML='<div class="muted">公开版已移除真实数据预览，仅保留表结构、字段文档与统计信息。</div>';return;}
+    if(!r.preview.length){body.innerHTML='<div class="muted">无数据</div>';return;}
     body.innerHTML=`<div class="muted" style="margin-bottom:8px">前 ${r.preview.length} 行（只读 LIMIT 20）</div>
       <div class="tbl-wrap"><table><thead><tr>${r.preview_cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>
       ${r.preview.map(row=>`<tr>${r.preview_cols.map(c=>`<td class="mono">${esc(row[c]??'')}</td>`).join('')}</tr>`).join('')}
