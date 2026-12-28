@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="o62s5rHHHhb92ljEVqWhMB">
+<head data-page-node-id="CqYEIlH9jLUEvIW27VFl89">
+<meta charset="utf-8" data-page-node-id="e9D58FKcnGJwaJJ6TalRDZ">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="brqeqdJSTGifUbmvMesZIC">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<title>湖仓验收台 · DuckLake Console</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c2330;--bd:#2a3441;--tx:#e6edf3;--mut:#8b949e;--blue:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--purple:#bc8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;gap:14px}
+h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.2px}
+.tag{font-size:11px;color:var(--mut);border:1px solid var(--bd);border-radius:4px;padding:2px 7px}
+.spacer{flex:1}
+button{cursor:pointer;background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:5px;padding:5px 11px;font:inherit}
+button:hover{border-color:var(--blue)}
+main{padding:16px 20px 60px;max-width:1600px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:13px 15px}
+.card .k{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.card .v{font-size:26px;font-weight:650;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.card .sub{color:var(--mut);font-size:11px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.blue{color:var(--blue)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:8px;margin-bottom:14px;overflow:hidden}
+.sh{padding:10px 15px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;font-weight:600}
+.sh .hint{font-weight:400;color:var(--mut);font-size:11px}
+.sb{padding:13px 15px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 90px 70px;align-items:center;gap:10px;margin:6px 0;font-size:12px}
+.bar{height:8px;background:#0d1117;border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.bar-row .num{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input,select{background:#0d1117;color:var(--tx);border:1px solid var(--bd);border-radius:5px;padding:5px 9px;font:inherit}
+input{width:250px}
+.tbl-wrap{overflow:auto;max-height:480px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:6px 9px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card2);color:var(--mut);font-weight:600;z-index:2}
+tr:hover td{background:#1c2330;cursor:pointer}
+.pill{display:inline-block;font-size:10px;padding:1px 6px;border-radius:10px;border:1px solid var(--bd);color:var(--mut)}
+.pill.mapped{color:var(--ok);border-color:#1f4d2e;background:#0f2418}
+.pill.unmapped{color:var(--warn);border-color:#5a4315;background:#241c0c}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(880px,92vw);background:var(--card);border-left:1px solid var(--bd);z-index:50;display:none;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.5)}
+.drawer.open{display:flex}
+.dh{padding:14px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+.dh .x{margin-left:auto;font-size:18px;background:none;border:none;color:var(--mut)}
+.tabs{display:flex;gap:4px;padding:8px 18px 0;border-bottom:1px solid var(--bd)}
+.tabs button{background:none;border:none;border-bottom:2px solid transparent;border-radius:0;color:var(--mut)}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+.dbody{overflow:auto;padding:14px 18px;flex:1}
+.dbody .tbl-wrap{max-height:none}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin-bottom:12px;font-size:12px}
+.kv .k{color:var(--mut)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+pre{white-space:pre-wrap;word-break:break-all;background:#0d1117;padding:9px;border:1px solid var(--bd);border-radius:5px;font-size:11px;max-height:220px;overflow:auto}
+.muted{color:var(--mut)}
+code{font-family:ui-monospace,Menlo,monospace;background:#0d1117;padding:1px 4px;border-radius:3px}
+</style>
+</head>
+<body data-page-node-id="CXpelQaE5FPUyBjUdnUWy0">
+<header data-page-node-id="XtoqLHPpuEqsj92iYqDlMU">
+  <h1 data-page-node-id="LUZ6lKewx38ePkVNo9SHr0">湖仓验收台</h1>
+  <span class="tag" id="cat-tag" data-page-node-id="49ISVIHggbnwDVVauO3aLZ">catalog</span>
+  <span class="tag" id="time-tag" data-page-node-id="0Ftk6yq97hsbLNZNZgrDuA">--</span>
+  <span class="spacer" data-page-node-id="UeLqFCWLNXWtBR3BMQ78Zx"></span>
+  <button onclick="loadAll()" data-page-node-id="0viCq8Xcu1gAbuIAluSGI4">刷新</button>
+</header>
+<main data-page-node-id="TQOV8I2I1gn4UCMC5HwIbe">
+  <div class="grid" id="cards" data-page-node-id="cqkHzAVxJwWiyWf0t6hopi"></div>
+
+  <section data-page-node-id="PST0v2fNLnapCIb9UgRQLG">
+    <div class="sh" data-page-node-id="OHASeuj4LiIaG1ClJXv9Ij">按来源分类 <span class="hint" data-page-node-id="6llj8A7g4YQyFlxnq8MbpJ">catalog 活跃表与活跃 parquet 体积</span></div>
+    <div class="sb" id="cats" data-page-node-id="1A1NAxjWAPFxB1awOozado"></div>
+  </section>
+
+  <section data-page-node-id="kQwxQGWMAovlvV6Vw1bAUe">
+    <div class="sh" data-page-node-id="Dz22lxRspCGLVdkWPk8Zxm">文档映射验收 <span class="hint" data-page-node-id="K4r9FMoeDCArb6DJyeLY1f">Tushare 网页文档 ↔ 湖库表</span></div>
+    <div class="sb" id="doc-check" data-page-node-id="AtKeImzOgOvI6ar0IOFVqt"></div>
+  </section>
+
+  <section data-page-node-id="PIL9ZriDRXXvI4RLEYvPEP">
+    <div class="sh" data-page-node-id="N3bw0dkQEH6ISUopMrcc9z">表浏览器 <span class="hint" id="tbl-count" data-page-node-id="Us7NzPC5nYSoliSJ8Cx3Ak"></span></div>
+    <div class="sb" data-page-node-id="iYyh0fh8oKb2gyZh2xPmcC">
+      <div class="ctrl" data-page-node-id="NhbpP27pkpsK9PRC2yBjqT">
+        <input id="q" placeholder="搜索表名 / 文档标题 / api_name" oninput="renderTables()" data-page-node-id="huty9ldnNxPwW9cyHIaZ4q">
+        <select id="f-schema" onchange="renderTables()" data-page-node-id="dZDJ8QfTn1dZwlB6t3VMG7"><option value="" data-page-node-id="Pghb7cjXtpABPQHnzeHkLD">全部 schema</option></select>
+        <select id="f-cat" onchange="renderTables()" data-page-node-id="qK2aaGpnip8X73wbNSiAPB"><option value="" data-page-node-id="uChgZlJXXFi97O5h98ZCes">全部分类</option></select>
+        <select id="f-doc" onchange="renderTables()" data-page-node-id="DLpV5rB3LGHCuEclqSqAIq">
+          <option value="" data-page-node-id="P1E8czROoxQexGideIOb5w">全部文档状态</option><option value="tushare_doc" data-page-node-id="KaciEFgOxvVghgJyXMDMQB">已映射网页文档</option><option value="unmapped" data-page-node-id="RzxBmB18fOW2Fjvx5gCALI">未映射</option><option value="partial" data-page-node-id="K6719wgnHnDl5OTTWTt0Q7">字段未完全映射</option>
+        </select>
+        <span class="muted" id="shown" data-page-node-id="3BP98VKmPGcFSMzWEsdxW8"></span>
+      </div>
+      <div class="tbl-wrap" data-page-node-id="EekRAgEBX4Ovgs06MWppat"><table data-page-node-id="VGmXLldZUNHGS7Jd5Rj4Bh">
+        <thead data-page-node-id="wRYhwCAeovj1uvwPwl4q5v"><tr data-page-node-id="qSdyb7OzIdohJAoAUqASMC"><th data-page-node-id="gBG2fomUGzEokI2vVwC1wP">表</th><th data-page-node-id="eneWYPwZ1qZNHskvjcHigK">分类</th><th data-page-node-id="ba1DYE1g34KBuoH8fCfRyA">文档标题 / api</th><th data-page-node-id="fwJyag8hx5gk2GSSWujugV">字段文档</th><th data-page-node-id="6ChjsdB10N8sDGxLnc4FwA">列</th><th data-page-node-id="dR2BOztQYEEWBIMgV2gJhb">文件</th><th data-page-node-id="MiMQFaKZoeCaLlLVJwj396">体积 GiB</th><th data-page-node-id="FsdKiDHtj2Qaai0OXLEHlP">表级文档</th></tr></thead>
+        <tbody id="tbody" data-page-node-id="F87J0FZ63IrvQXaPem30He"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section data-page-node-id="pyBUyq4d8UZDhH8WjykNco">
+    <div class="sh" data-page-node-id="GyztfI2Ci5092zF1U4FEXd">快照 <span class="hint" data-page-node-id="BReAHzSSvJSuwShBH6JZs5">commit 历史</span></div>
+    <div class="sb tbl-wrap" data-page-node-id="fyaZzpbmESdRIpLs6yUlRG"><table data-page-node-id="L0R5Nh7INHzEElOpRYZ58A">
+      <thead data-page-node-id="urExxiCemWuyUW9tSNaPqM"><tr data-page-node-id="KXpoUGInHP9xJ4Va0JV0U9"><th data-page-node-id="NJWrBvoCdTMDN410ypfqAd">snapshot_id</th><th data-page-node-id="M8cjO2nqHKuXzgNeH77Diy">时间</th><th data-page-node-id="TU0VrQ4Lk78q9ksTex4edo">commit_message</th><th data-page-node-id="5E1DbL50STHfEc3z6zR1Hw">author</th></tr></thead>
+      <tbody id="snaps" data-page-node-id="mmFufvodFvSw2UeaWoWgSG"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<div class="drawer" id="drawer" data-page-node-id="2rqwCOb4ATQDd5khYAiaC2">
+  <div class="dh" data-page-node-id="fASGYxzVAMaWCRyyCfhSIM"><strong id="d-title" class="mono" data-page-node-id="D2BNbaCqFiVMQ5rmTCv1F2"></strong><span class="tag" id="d-doc" data-page-node-id="hswUmXHuVRbzmzXngMOuTA"></span><button class="x" onclick="closeDrawer()" data-page-node-id="PZ6jZ1EZW4p4pwT6o6XvZS">×</button></div>
+  <div class="tabs" data-page-node-id="KvC7DHnN3NzPVdb5gYqB1w">
+    <button class="on" id="tab-cols" onclick="switchTab('cols')" data-page-node-id="xcfIEmH9w5mupF5k05Pfj1">字段与文档</button>
+    <button id="tab-prev" onclick="switchTab('prev')" data-page-node-id="ghjv5f8bfL5ObwmZWh2zaM">数据预览 (20)</button>
+    <button id="tab-doc" onclick="switchTab('doc')" data-page-node-id="HDWIMrl39hRW4RSnLf9Eqc">网页文档</button>
+  </div>
+  <div class="dbody" id="dbody" data-page-node-id="sp7qBbzzsP6YKcRJlKxS8A">加载中...</div>
+</div>
+
+<script>
+let OV=null, TBS=[], CUR=null, TAB='cols', SNAP=null, LIVE=true;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gi=n=>(n/1024**3).toFixed(2);
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+
+async function loadAll(){
+  try{
+    const ro=await fetch('/api/overview'), rt=await fetch('/api/tables');
+    if(!ro.ok||!rt.ok||!ro.headers.get('content-type')?.includes('json')) throw new Error('static');
+    const [o,t]=await Promise.all([ro.json(),rt.json()]);
+    if(o.error||t.error) throw new Error(o.error||t.error);
+    LIVE=true; SNAP=null;
+    applyData(o,t,'实时 · '+o.checked_at);
+  }catch(e){
+    try{
+      const sc=new URLSearchParams(location.search).get('sharecode');
+      const s=await fetch('snapshot.json'+(sc?'?sharecode='+encodeURIComponent(sc):'')).then(r=>r.json());
+      SNAP=s; LIVE=false;
+      applyData(s.overview,s.tables,'静态快照 · '+s.exported_at);
+    }catch(e2){ document.getElementById('cards').innerHTML='<div class="card bad">加载失败: '+esc(e2.message)+'</div>'; }
+  }
+}
+function applyData(o,t,modeTag){
+  OV=o; TBS=Array.isArray(t)?t:t.tables;
+  document.getElementById('cat-tag').textContent=modeTag;
+  document.getElementById('time-tag').textContent=LIVE?'本地只读':'云端验收快照';
+  renderCards(); renderCats(); renderDocCheck(); renderSnaps();
+  for(const sel of ['f-schema','f-cat']){
+    const el=document.getElementById(sel), key=sel==='f-schema'?'schema':'category', cur=el.value;
+    const vals=[...new Set(TBS.map(x=>x[key]))].sort();
+    el.innerHTML='<option value="">全部'+(key==='schema'?' schema':'分类')+'</option>'+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    el.value=cur;
+  }
+  document.getElementById('tbl-count').textContent=`${TBS.length} 张活跃表`;
+  renderTables();
+}
+
+function card(k,v,sub,cls=''){
+  return `<div class="card"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="sub">${sub}</div></div>`;
+}
+function renderCards(){
+  const o=OV, d=o.doc, fileOk=o.missing_files===0, bk=o.backup;
+  const bkOk=bk.exists && bk.snapshot_id===o.latest_snapshot && bk.active_files===o.active_files;
+  document.getElementById('cards').innerHTML=[
+    card('活跃表 / 视图', `${fmt(o.active_tables)} <span class="muted" style="font-size:15px">/ ${fmt(o.active_views)}</span>`, 'BASE TABLE / VIEW'),
+    card('活跃 parquet 在位', `${fmt(o.active_files)} / ${fmt(o.active_files)}`, fileOk?'缺失 0 · PASS':`缺失 ${o.missing_files} · FAIL`, fileOk?'ok':'bad'),
+    card('活跃体积 / 行数', `${o.active_gib.toFixed(2)} <span class="muted" style="font-size:14px">GiB</span>`, `catalog 汇总 ${fmt(o.catalog_rows)} 行`),
+    card('表级网页文档', `${fmt(d.table_doc_mapped)} <span class="muted" style="font-size:15px">/ ${fmt(d.table_doc_total)}</span>`, `网页文档 ${d.web_docs} · 接口 ${d.web_apis}`,'blue'),
+    card('字段级文档映射', `${fmt(d.column_doc_mapped)} <span class="muted" style="font-size:15px">/ ${fmt(d.column_doc_total)}</span>`, `映射率 ${(d.column_doc_mapped/d.column_doc_total*100).toFixed(1)}% · 输出参数 → 物理列`,'blue'),
+    card('快照 / 维护', `${o.snapshots}`, `scheduled ${o.scheduled_for_deletion} · delete ${o.delete_files} · 最新 ${o.latest_snapshot}`, o.snapshots>1?'warn':'ok'),
+    card('catalog_backup 对齐', bkOk?'PASS':(bk.exists?'落后':'缺失'), bk.exists?`备份 ${bk.snapshot_id} / ${bk.active_files} 文件 / ${bk.size_mib} MiB · 主 ${o.latest_snapshot} / ${o.active_files}`:'catalog_backup.sqlite 不存在', bkOk?'ok':'warn')
+  ].join('');
+}
+function renderCats(){
+  const max=Math.max(...OV.categories.map(c=>c.gib),1);
+  document.getElementById('cats').innerHTML=OV.categories.map(c=>
+    `<div class="bar-row"><span>${esc(c.category)}</span><div class="bar"><i style="width:${(c.gib/max*100).toFixed(1)}%;background:${c.category==='Tushare'?'#58a6ff':c.category.startsWith('FMP')?'#bc8cff':c.category==='EODHD'?'#3fb950':'#8b949e'}"></i></div><span class="num">${c.gib.toFixed(2)} GiB</span><span class="num">${c.tables} 表</span></div>`
+  ).join('');
+}
+function renderDocCheck(){
+  const d=OV.doc, miss=TBS.filter(x=>x.schema==='dwd'&&x.table.startsWith('ts_')&&x.source==='unmapped');
+  const zero=TBS.filter(x=>x.source==='tushare_doc'&&x.mapped_col_count===0);
+  const full=TBS.filter(x=>x.source==='tushare_doc'&&x.columns>0&&x.mapped_col_count===x.columns);
+  document.getElementById('doc-check').innerHTML=`
+    <div class="muted" style="margin-bottom:8px">${d.web_docs} 份 Tushare 网页文档（${d.web_apis} 个 api_name）→ table_doc ${d.table_doc_total} 表（命中 <span class="ok">${d.table_doc_mapped}</span>，未映射 <span class="warn">${d.table_doc_unmapped}</span>）→ table_column_doc ${d.column_doc_total} 列（命中 <span class="ok">${d.column_doc_mapped}</span>，${(d.column_doc_mapped/d.column_doc_total*100).toFixed(1)}%）</div>
+    <div style="margin-bottom:6px">表级已映射且<span class="ok">字段 100% 命中</span>（${full.length} 张） · 表级已映射但<span class="bad">字段 0 命中</span>（${zero.length} 张）${zero.length?'：'+zero.map(x=>`<span class="pill unmapped mono" style="margin:2px;cursor:pointer" onclick="openDetail('${esc(x.schema)}','${esc(x.table)}')">${esc(x.table)}</span>`).join(''):''}</div>
+    <div style="margin-bottom:6px">dwd.ts_* 无网页文档对应（${miss.length} 张）：</div>
+    <div>${miss.map(x=>`<span class="pill unmapped mono" style="margin:2px;cursor:pointer" onclick="openDetail('${esc(x.schema)}','${esc(x.table)}')">${esc(x.table)}</span>`).join('')}</div>`;
+}
+function renderSnaps(){
+  document.getElementById('snaps').innerHTML=OV.snapshot_list.map(s=>
+    `<tr><td class="mono">${s.id}</td><td class="mono">${esc(s.time)}</td><td>${esc(s.message||'<i class="muted">—</i>')}</td><td class="muted">${esc(s.author)}</td></tr>`
+  ).join('');
+}
+function renderTables(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const fs=document.getElementById('f-schema').value, fc=document.getElementById('f-cat').value, fd=document.getElementById('f-doc').value;
+  const fdOk=x=>!fd||(fd==='partial'?(x.source==='tushare_doc'&&x.mapped_col_count<x.columns):x.source===fd);
+  const rows=TBS.filter(x=>(!fs||x.schema===fs)&&(!fc||x.category===fc)&&fdOk(x)&&
+    (!q||x.full.toLowerCase().includes(q)||x.title.toLowerCase().includes(q)||String(x.api_name||'').toLowerCase().includes(q)));
+  document.getElementById('shown').textContent=`显示 ${rows.length} / ${TBS.length}`;
+  document.getElementById('tbody').innerHTML=rows.map(x=>{
+    const cc=x.source!=='tushare_doc'?'muted':(x.mapped_col_count===x.columns?'ok':x.mapped_col_count===0?'bad':'warn');
+    return `<tr onclick="openDetail('${esc(x.schema)}','${esc(x.table)}')">
+      <td class="mono">${esc(x.full)}</td><td>${esc(x.category)}</td>
+      <td>${x.title?esc(x.title)+(x.api_name?` <span class="muted mono">(${esc(x.api_name)})</span>`:''):(x.doc_id?`<a href="${esc(x.doc_url)}" target="_blank">doc ${x.doc_id}</a>`:'<span class="muted">—</span>')}</td>
+      <td class="mono ${cc}">${x.mapped_col_count}/${x.columns}</td>
+      <td class="mono">${x.columns}</td><td class="mono">${x.files}</td><td class="mono">${x.gib.toFixed(3)}</td>
+      <td><span class="pill ${x.source==='tushare_doc'?'mapped':'unmapped'}">${x.source==='tushare_doc'?'doc '+(x.doc_id||''):'unmapped'}</span></td>
+    </tr>`;}).join('');
+}
+
+async function openDetail(s,t){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('d-title').textContent=`${s}.${t}`;
+  document.getElementById('d-doc').textContent='加载中';
+  document.getElementById('dbody').innerHTML='加载中...';
+  const r = LIVE ? await fetch(`/api/table?schema=${encodeURIComponent(s)}&name=${encodeURIComponent(t)}`).then(x=>x.json())
+                 : (SNAP.details[`${s}.${t}`] || {error:'快照中无此表详情'});
+  if(r.error){document.getElementById('dbody').innerHTML='<div class="bad">'+esc(r.error)+'</div>';return;}
+  CUR=r;
+  document.getElementById('d-doc').textContent=r.doc?.title||'未映射网页文档';
+  switchTab('cols');
+}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');}
+function switchTab(tab){
+  TAB=tab;
+  for(const k of ['cols','prev','doc']) document.getElementById('tab-'+k).classList.toggle('on',k===tab);
+  const r=CUR; if(!r) return;
+  const body=document.getElementById('dbody');
+  if(tab==='cols'){
+    body.innerHTML=`<div class="muted" style="margin-bottom:8px">${r.columns.length} 列 · 命中网页文档参数 ${r.columns.filter(c=>c.doc.source==='tushare_doc').length} 列${r.doc?.doc_url?` · <a href="${esc(r.doc.doc_url)}" target="_blank">Tushare 文档 ↗</a>`:''}</div>
+      <div class="tbl-wrap"><table><thead><tr><th>#</th><th>列名</th><th>类型</th><th>参数类型</th><th>默认显示</th><th>文档描述</th><th>来源</th></tr></thead><tbody>
+      ${r.columns.map((c,i)=>`<tr><td class="mono muted">${i+1}</td><td class="mono">${esc(c.name)}</td><td class="mono">${esc(c.type)}</td><td class="mono">${esc(c.doc.param_type||'')}</td><td>${esc(c.doc.default_display||'')}</td><td>${esc(c.doc.desc||'')}</td><td><span class="pill ${c.doc.source==='tushare_doc'?'mapped':'unmapped'}">${c.doc.source||'unmapped'}</span></td></tr>`).join('')}
+      </tbody></table></div>
+      <pre style="margin-top:12px">活跃文件 ${r.files.length} 个 · ${r.files.map(f=>`${f.path} (${f.rows} 行, ${f.gib} GiB)`).join('\n')}</pre>`;
+  }else if(tab==='prev'){
+    if(!r.preview.length){body.innerHTML='<div class="muted">公开版已移除真实数据预览，仅保留表结构、字段文档与统计信息。</div>';return;}
+    body.innerHTML=`<div class="muted" style="margin-bottom:8px">前 ${r.preview.length} 行（只读 LIMIT 20）</div>
+      <div class="tbl-wrap"><table><thead><tr>${r.preview_cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>
+      ${r.preview.map(row=>`<tr>${r.preview_cols.map(c=>`<td class="mono">${esc(row[c]??'')}</td>`).join('')}</tr>`).join('')}
+      </tbody></table></div>`;
+  }else{
+    const w=r.web_doc;
+    if(!w){body.innerHTML='<div class="warn">该表暂无对应的 Tushare 网页文档（meta.tushare_doc 中无同名 api_name）。</div>';return;}
+    const pt=(title,arr)=>`<div style="margin-top:12px"><strong>${title}</strong> (${arr.length}) <div class="tbl-wrap"><table><thead><tr><th>名称</th><th>类型</th><th>默认显示</th><th>描述</th></tr></thead><tbody>${arr.map(p=>`<tr><td class="mono">${esc(p['名称']||'')}</td><td class="mono">${esc(p['类型']||'')}</td><td>${esc(p['默认显示']||'')}</td><td>${esc(p['描述']||'')}</td></tr>`).join('')}</tbody></table></div></div>`;
+    body.innerHTML=`<div class="kv">
+      <div class="k">doc_id</div><div class="mono">${w.doc_id} · <a href="${esc(w.url)}" target="_blank">${esc(w.url)} ↗</a></div>
+      <div class="k">标题</div><div>${esc(w.title)}</div>
+      <div class="k">api_name</div><div class="mono">${esc(r.doc.api_name||'')}</div>
+      <div class="k">描述</div><div>${esc(w.description||'')}</div>
+      <div class="k">限量</div><div>${esc(w.limits||'')}</div>
+      <div class="k">权限</div><div>${esc(w.permission||'')}</div>
+      <div class="k">正文长度</div><div class="mono">${fmt(w.content_len)} 字符</div>
+    </div>${pt('输入参数',w.input_params)}${pt('输出参数',w.output_params)}`;
+  }
+}
+loadAll();
+</script>
+</body>
+</html>
