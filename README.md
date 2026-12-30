@@ -3,8 +3,8 @@
 DuckLake 量化研究湖仓的只读验收面板静态版，托管于 GitHub Pages。零依赖单文件前端，直接读取同级 `snapshot.json`。
 
 - 在线地址：https://plain-log.github.io/quant-lakehouse-console-public/
-- 快照时间：`2026-12-30 20:45:03`（catalog 快照 `944160`）
-- 规模：431 张活跃表 + 54 个视图 / 14,582 个活跃 parquet / 0 缺失 / 100.425 GiB / 79.86 亿行
+- 快照时间：`2026-12-30 22:30:57`（catalog 快照 `944172`）
+- 规模：435 张活跃表 + 54 个视图 / 14,587 个活跃 parquet / 0 缺失 / 100.765 GiB / 80.14 亿行
 - 文档映射：317 份 Tushare 网页文档 → 250 表级映射、3,672/6,015 字段级映射
 
 ## 公开合规标准
@@ -12,7 +12,7 @@ DuckLake 量化研究湖仓的只读验收面板静态版，托管于 GitHub Pag
 - **不展示真实行情样本**：`snapshot.json` 中所有 `details[*].preview` 均已置空；前端「示例行」页签仅依据字段名与 DuckDB 类型生成合成示例值（Synthetic Mock Row），并显式标注非真实数据。
 - **无本机绝对路径**：`overview.catalog`、`overview.data_path` 及全部字段统一替换为 `<local-lakehouse>` / `<home>` 占位符。
 - **无内部凭据**：导出流程扫描 Token / API Key / Bearer 模式，命中即熔断；公开快照与本文档均通过校验。
-- 保留内容：表清单、字段 Schema 与类型、文档映射说明、Tushare 接口参数表、活跃文件统计、时间跨度与快照历史。
+- 保留内容：表清单、字段 Schema 与类型、文档映射说明、Tushare 接口参数表、活跃文件统计与时间跨度。
 
 ## 嵌入与深链接
 
