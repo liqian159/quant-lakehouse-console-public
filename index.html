@@ -274,13 +274,6 @@ code{background:var(--surface-container-lowest);padding:1px 5px;border-radius:5p
     </div>
   </section>
 
-  <section>
-    <div class="sh"><h2>快照历史</h2><span class="hint">commit 历史</span></div>
-    <div class="sb"><div class="tbl-wrap"><table>
-      <thead><tr><th>snapshot_id</th><th>时间</th><th>commit_message</th><th>author</th></tr></thead>
-      <tbody id="snaps"></tbody>
-    </table></div></div>
-  </section>
 </main>
 
 <div class="scrim" id="scrim" onclick="closeSheet()"></div>
@@ -367,7 +360,7 @@ function applyData(o,t,modeTag,scopeTag){
   document.getElementById('time-tag').textContent=scopeTag;
   for(const x of TBS) x._dom=domainOf(x);
   buildIndex();
-  renderKpis();renderCats();renderDocCheck();renderSnaps();renderChips();
+  renderKpis();renderCats();renderDocCheck();renderChips();
   const el=document.getElementById('f-schema'),cur=el.value;
   const vals=[...new Set(TBS.map(x=>x.schema))].sort();
   el.innerHTML='<option value="">全部 schema</option>'+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
@@ -411,11 +404,6 @@ function renderDocCheck(){
     <div style="margin-bottom:8px">表级已映射且<span class="ok">字段 100% 命中</span>（${full.length} 张） · 表级已映射但<span class="bad">字段 0 命中</span>（${zero.length} 张）${zero.length?'：'+zero.map(chip).join(''):''}</div>
     <div style="margin-bottom:6px" class="muted">dwd.ts_* 无网页文档对应（${miss.length} 张）：</div>
     <div>${miss.map(chip).join('')}</div>`;
-}
-function renderSnaps(){
-  document.getElementById('snaps').innerHTML=OV.snapshot_list.map(s=>
-    `<tr><td>${s.id}</td><td>${esc(s.time)}</td><td class="mono" style="font-family:var(--font-body)">${esc(s.message||'—')}</td><td class="muted" style="font-family:var(--font-body)">${esc(s.author||'—')}</td></tr>`
-  ).join('');
 }
 function renderChips(){
   document.getElementById('domain-chips').innerHTML=DOMAINS.map(d=>{
