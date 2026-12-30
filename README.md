@@ -2,7 +2,7 @@
 
 DuckLake 量化研究湖仓的只读验收面板静态版，托管于 GitHub Pages。零依赖单文件前端，直接读取同级 `snapshot.json`。
 
-- 在线地址：https://liqian159.github.io/quant-lakehouse-console-public/
+- 在线地址：https://plain-log.github.io/quant-lakehouse-console-public/
 - 快照时间：`2026-12-30 20:45:03`（catalog 快照 `944160`）
 - 规模：431 张活跃表 + 54 个视图 / 14,582 个活跃 parquet / 0 缺失 / 100.425 GiB / 79.86 亿行
 - 文档映射：317 份 Tushare 网页文档 → 250 表级映射、3,672/6,015 字段级映射
