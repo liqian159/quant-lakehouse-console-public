@@ -2,7 +2,9 @@
 
 DuckLake 量化研究湖仓的只读验收面板静态版，托管于 GitHub Pages。零依赖单文件前端，直接读取同级 `snapshot.json`。
 
-- 在线地址：https://plain-log.github.io/quant-lakehouse-console-public/
+- 在线地址：**https://basisnotes.com/lakehouse/**（已并入 BASIS 站，单一站点内跳转）
+- 本仓库仅保留跳转页：旧地址 https://plain-log.github.io/quant-lakehouse-console-public/ 自动跳转到上述地址。
+- 快照内容与发布：源目录 `lake_console_public/` → `python3 lake_console/sync_console_site.py` → 推 `plain-log/basisnotes` 仓库；不再单独发布公开快照，避免两份线上快照漂移。
 - 快照时间：`2026-12-30 22:30:57`（catalog 快照 `944172`）
 - 规模：435 张活跃表 + 54 个视图 / 14,587 个活跃 parquet / 0 缺失 / 100.765 GiB / 80.14 亿行
 - 文档映射：317 份 Tushare 网页文档 → 250 表级映射、3,672/6,015 字段级映射
